@@ -1,0 +1,66 @@
+<div class="performance-container">
+    <div class="employee-list-panel">
+        <h3>Employees</h3>
+        <mat-nav-list>
+            <a mat-list-item *ngFor="let emp of employees" (click)="onSelectEmployee(emp)"
+                [class.selected]="selectedEmployee?.id === emp.id">
+                <mat-icon matListItemIcon>person</mat-icon>
+                <span matListItemTitle>{{emp.fullName}}</span>
+                <span matListItemLine>{{emp.departmentName}}</span>
+            </a>
+        </mat-nav-list>
+    </div>
+
+    <div class="review-panel" *ngIf="selectedEmployee; else noSelection">
+        <div class="review-header">
+            <h2>Performance Reviews for {{selectedEmployee.fullName}}</h2>
+        </div>
+
+        <mat-card class="add-review-card">
+            <mat-card-header>
+                <mat-card-title>Add New Review</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <form [formGroup]="reviewForm" (ngSubmit)="onSubmitReview()" class="review-form">
+                    <div class="form-row">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Rating (1-5)</mat-label>
+                            <input matInput type="number" formControlName="rating">
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Review Period</mat-label>
+                            <input matInput formControlName="reviewPeriod">
+                        </mat-form-field>
+                    </div>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Comments</mat-label>
+                        <textarea matInput formControlName="comments" rows="3"></textarea>
+                    </mat-form-field>
+                    <button mat-raised-button color="primary" [disabled]="reviewForm.invalid">Submit Review</button>
+                </form>
+            </mat-card-content>
+        </mat-card>
+
+        <div class="review-history">
+            <h3>Review History</h3>
+            <mat-card *ngFor="let r of reviews" class="review-item-card">
+                <mat-card-header>
+                    <div mat-card-avatar class="rating-badge">{{r.rating}}</div>
+                    <mat-card-title>{{r.reviewPeriod}}</mat-card-title>
+                    <mat-card-subtitle>{{r.reviewDate | date}}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <p>{{r.comments}}</p>
+                </mat-card-content>
+            </mat-card>
+            <div *ngIf="reviews.length === 0" class="empty-state">No reviews found for this employee.</div>
+        </div>
+    </div>
+
+    <ng-template #noSelection>
+        <div class="no-selection-panel">
+            <mat-icon inline>account_box</mat-icon>
+            <p>Select an employee from the list to manage their performance reviews.</p>
+        </div>
+    </ng-template>
+</div>

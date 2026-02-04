@@ -1,0 +1,1 @@
+Stop-Process -Name "HRIMS.Backend" -ErrorAction SilentlyContinue; Remove-Item "hrims.db" -ErrorAction SilentlyContinue; dotnet run

@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>{{data.employee ? 'Edit Employee' : 'Add Employee'}}</h2>
+<mat-dialog-content>
+    <form [formGroup]="employeeForm" class="form-container">
+        <mat-form-field appearance="outline">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="fullName" placeholder="John Doe">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="john@example.com">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="phone" placeholder="1234567890">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Department</mat-label>
+            <mat-select formControlName="departmentId">
+                <mat-option *ngFor="let dept of data.departments" [value]="dept.id">
+                    {{dept.name}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Role</mat-label>
+            <input matInput formControlName="role" placeholder="Software Engineer">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Salary</mat-label>
+            <input matInput type="number" formControlName="salary">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Joining Date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="dateOfJoining">
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onNoClick()">Cancel</button>
+    <button mat-raised-button color="primary" [disabled]="employeeForm.invalid" (click)="onSubmit()">
+        {{data.employee ? 'Update' : 'Save'}}
+    </button>
+</mat-dialog-actions>

@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>Add Job Opening</h2>
+<mat-dialog-content>
+    <form [formGroup]="jobForm" class="form-container">
+        <mat-form-field appearance="outline">
+            <mat-label>Job Title</mat-label>
+            <input matInput formControlName="title" placeholder="Senior Architect">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Department</mat-label>
+            <mat-select formControlName="departmentId">
+                <mat-option *ngFor="let dept of data.departments" [value]="dept.id">
+                    {{dept.name}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onNoClick()">Cancel</button>
+    <button mat-raised-button color="primary" [disabled]="jobForm.invalid" (click)="onSubmit()">Save</button>
+</mat-dialog-actions>

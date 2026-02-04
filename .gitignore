@@ -1,0 +1,42 @@
+# .NET
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.docuser
+.vs/
+.vscode/
+hrims.db
+hrims.db-shm
+hrims.db-wal
+
+# Angular
+node_modules/
+dist/
+.angular/
+.editorconfig
+src/assets/env.js
+src/assets/env.template.js
+
+# Node.js (MCP)
+HRIMS.MCP/node_modules/
+HRIMS.MCP/dist/
+HRIMS.MCP/.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln.docuser
+*.user
+*.userosscache
+*.sln.docuser

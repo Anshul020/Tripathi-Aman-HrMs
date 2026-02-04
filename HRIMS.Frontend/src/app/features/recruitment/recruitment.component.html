@@ -1,0 +1,45 @@
+<div class="recruitment-container">
+    <div class="header">
+        <h1>Recruitment Board</h1>
+        <button mat-raised-button color="primary" (click)="openAddJobDialog()">
+            <mat-icon>add</mat-icon> Add Job Opening
+        </button>
+    </div>
+
+    <div class="job-list">
+        <mat-card *ngFor="let job of jobs" class="job-card" [class.selected]="selectedJobId === job.id">
+            <mat-card-header>
+                <mat-card-title>{{job.title}}</mat-card-title>
+                <mat-card-subtitle>{{job.departmentName}} - <span
+                        class="status">{{job.status}}</span></mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+                <button mat-button color="primary" (click)="loadCandidates(job.id)">View Candidates</button>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <div *ngIf="selectedJobId" class="candidate-list">
+        <div class="header">
+            <h2>Candidates for {{selectedJobTitle}}</h2>
+            <button mat-raised-button color="accent" (click)="openAddCandidateDialog()">
+                <mat-icon>person_add</mat-icon> Add Candidate
+            </button>
+        </div>
+        <mat-list>
+            <mat-list-item *ngFor="let c of candidates">
+                <mat-icon matListItemIcon>person</mat-icon>
+                <div matListItemTitle>{{c.name}}</div>
+                <div matListItemLine>{{c.email}} - <b>{{c.status}}</b></div>
+                <div matListItemMeta>
+                    <button mat-button color="accent" *ngIf="c.status === 'Applied'"
+                        (click)="updateStatus(c.id, 'Interview')">Interview</button>
+                    <button mat-button color="primary" *ngIf="c.status === 'Interview'"
+                        (click)="updateStatus(c.id, 'Hired')">Hire</button>
+                    <button mat-raised-button color="warn" *ngIf="c.status === 'Hired'"
+                        (click)="convertToEmployee(c.id)">Convert to Employee</button>
+                </div>
+            </mat-list-item>
+        </mat-list>
+    </div>
+</div>
